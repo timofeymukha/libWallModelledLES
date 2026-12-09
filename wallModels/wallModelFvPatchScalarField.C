@@ -504,7 +504,8 @@ void Foam::wallModelFvPatchScalarField::setShearStress
     vectorField& ssp = wss.boundaryFieldRef()[patchi];
     const vectorField& Sfp = mesh.Sf().boundaryField()[patchi];
     const scalarField& magSfp = mesh.magSf().boundaryField()[patchi];
-    const vectorField normals = -Sfp/magSfp;
+    tmp<vectorField> tnormals = -Sfp/magSfp;
+    const vectorField& normals = tnormals.cref();
 
     const symmTensorField& Reffp = Reff.boundaryField()[patchi];
 
