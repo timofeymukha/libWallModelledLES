@@ -13,7 +13,7 @@ License
     for more details.
 
     You should have received a copy of the GNU General Public License
-    along with libWallModelledLES. 
+    along with libWallModelledLES.
     If not, see <http://www.gnu.org/licenses/>.
 
 Class
@@ -62,6 +62,7 @@ SourceFiles
 #include "addToRunTimeSelectionTable.H"
 #include "CellFinder.H"
 #include "patchDistMethod.H"
+#include "Random.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -76,9 +77,9 @@ class TreeCellFinder : public CellFinder
 {
 
 protected:
-    
+
     // Protected data
-        
+
     // Protected Member Functions
 
 public:
@@ -105,7 +106,7 @@ public:
 
         //- Copy constructor
         TreeCellFinder(const TreeCellFinder &) = default;
-        
+
         //- Destructor
         virtual ~TreeCellFinder(){}
 
@@ -128,7 +129,7 @@ public:
             const scalarField & h,
             const bool excludeWallAdjacent
         ) const;
-        
+
         //- Find cells closer than 2max(h) to the wall
         tmp<labelField> findCandidateCellLabels
         (
